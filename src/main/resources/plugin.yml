@@ -1,0 +1,6 @@
+name: Viper2
+version: '1.0.0'
+main: dragon.me.viper2.Viper2
+api-version: '1.21'
+authors: [ DragonDevelopsStuff ]
+description: A GUI library written in Kotlin.
