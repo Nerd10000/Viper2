@@ -20,7 +20,9 @@ class AutoClickerFeatureExtractor {
                 maxInterval = 0,
                 lag1Autocorrelation = 0.0,
                 entropy = 0.0,
-
+                medianInterval = 0.0,
+                kurtosisInterval = 0.0,
+                skewness = 0.0,
 
             )
 
@@ -52,7 +54,10 @@ class AutoClickerFeatureExtractor {
             lag1Autocorrelation = MathHelper().lag1Autocorrelation(intervals.map { it.toDouble() }.toDoubleArray()),
             entropy = MathHelper().entropy(intervals.map { it.toDouble() }.toDoubleArray()),
             medianInterval = MathHelper().median(intervals.map { it.toDouble() }.toDoubleArray()),
-            skewness =
+            skewness = MathHelper().skewness(intervals.map { it.toDouble() }.toDoubleArray()),
+            kurtosisInterval = MathHelper().kurtosis(intervals.map { it.toDouble() }.toDoubleArray()),
+
+
         )
 
     }

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viper Anti-Cheat — Training Report</title>
+
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-card: #111827;
+            --bg-card-alt: #1f2937;
+            --border-color: #1f2d3d;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+
+            /* Anti-Cheat Emerald Green Theme */
+            --accent-green: #10b981;
+            --accent-green-dark: #059669;
+            --accent-green-glow: rgba(16, 185, 129, 0.15);
+
+            /* Status Colors */
+            --legit-color: #10b981;
+            --cheat-color: #ef4444;
+            --test-color: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Desktop Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Bar */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+
+        .header-title h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 0 6px 0;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .brand-badge {
+            color: var(--accent-green);
+            background: var(--accent-green-glow);
+            border: 1px solid var(--accent-green-dark);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .meta-tag {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Cards Layout */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background: var(--accent-green);
+            border-radius: 2px;
+        }
+
+        /* Metric Highlights */
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-green);
+            opacity: 0.6;
+        }
+
+        .label {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .metric {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        /* SVG & Chart Dynamic Styles */
+        svg text, svg tspan {
+            fill: #ffffff !important;
+            color: #ffffff !important;
+        }
+
+        .chart-label {
+            fill: #ffffff !important;
+            font-family: system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .chart-value {
+            fill: var(--accent-green) !important;
+            font-family: system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .feature-bar {
+            fill: var(--accent-green);
+            rx: 4px;
+        }
+
+        .feature-importance-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+            align-items: start;
+            color: #ffffff;
+        }
+
+        /* Data Tables Styling */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 13px;
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            color: #ffffff;
+        }
+
+        th {
+            background: var(--bg-card-alt);
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Confusion Matrix Styling */
+        .confusion-matrix-wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+            color: #ffffff;
+        }
+
+        .confusion-matrix {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            width: auto;
+            color: #ffffff;
+        }
+
+        .confusion-matrix th, .confusion-matrix td {
+            text-align: center;
+            padding: 16px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .cell-tp { background: rgba(16, 185, 129, 0.2); color: #ffffff !important; }
+        .cell-tn { background: rgba(16, 185, 129, 0.1); color: #ffffff !important; }
+        .cell-fp { background: rgba(239, 68, 68, 0.2); color: #ffffff !important; }
+        .cell-fn { background: rgba(239, 68, 68, 0.1); color: #ffffff !important; }
+
+        /* Feature Distributions Grid */
+        .feature-distributions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .dist-card {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            color: #ffffff;
+        }
+
+        .dist-card h4 {
+            margin: 0 0 10px 0;
+            font-size: 13px;
+            color: #ffffff;
+        }
+
+        /* Correlation Matrix Table */
+        .correlation-matrix-wrapper {
+            overflow-x: auto;
+            color: #ffffff;
+        }
+
+        .correlation-table th {
+            font-size: 10px;
+            padding: 8px;
+            color: #ffffff;
+        }
+
+        .correlation-table td {
+            border: 1px solid var(--bg-main);
+            color: #ffffff !important;
+            font-weight: 600;
+        }
+
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            color: #ffffff;
+        }
+
+        /* Global Dynamic Component Text Overrides */
+        span, p, div, label, text, h1, h2, h3, h4, h5, h6 {
+            color: inherit;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-title">
+            <h1><span class="brand-badge">VIPER</span> Training Report - {{NAME}} {{VERSION}}</h1>
+            <div class="meta-tag">Model Analysis & Detection Benchmark Overview</div>
+        </div>
+    </header>
+
+    <!-- Top Key Metrics -->
+    <div class="grid-4">
+        <div class="metric-card">
+            <div class="label">Total Samples</div>
+            <div class="metric">{{TOTAL_SAMPLES}}</div>
+        </div>
+
+        <div class="metric-card">
+            <div class="label">Accuracy</div>
+            <div class="metric">{{ACCURACY}}</div>
+        </div>
+
+        <div class="metric-card">
+            <div class="label">Precision</div>
+            <div class="metric">{{PRECISION}}</div>
+        </div>
+
+        <div class="metric-card">
+            <div class="label">F1 Score</div>
+            <div class="metric">{{F1}}</div>
+        </div>
+    </div>
+
+    <!-- Section: Feature Importance -->
+    <section class="card" style="margin-bottom: 32px;">
+        <h2 class="section-title">Feature Importance</h2>
+        {{FEATURE_IMPORTANCE}}
+    </section>
+
+    <!-- Section: Model Evaluation (ROC & PR Curves) -->
+    <div class="grid-2">
+        <section class="card">
+            <h2 class="section-title">ROC Curve</h2>
+            {{ROC_CURVE}}
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">Precision–Recall Curve</h2>
+            {{PRECISION_RECALL_CURVE}}
+        </section>
+    </div>
+
+    <!-- Section: Confusion Matrix & Dataset Distribution -->
+    <div class="grid-2">
+        <section class="card">
+            <h2 class="section-title">Confusion Matrix</h2>
+            {{CONFUSION_MATRIX}}
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">Train / Test Split & Class Balance</h2>
+            {{TRAIN_TEST_DISTRIBUTION}}
+        </section>
+    </div>
+
+    <!-- Section: Prediction Confidence -->
+    <section class="card" style="margin-bottom: 32px;">
+        <h2 class="section-title">Prediction Confidence Distribution</h2>
+        {{PREDICTION_CONFIDENCE_DISTRIBUTION}}
+    </section>
+
+    <!-- Section: Feature Distribution Analysis -->
+    <section class="card" style="margin-bottom: 32px;">
+        <h2 class="section-title">Individual Feature Distributions</h2>
+        {{FEATURE_DISTRIBUTION}}
+    </section>
+
+    <!-- Section: Feature Correlation Matrix -->
+    <section class="card">
+        <h2 class="section-title">Feature Correlation Matrix</h2>
+        {{FEATURE_CORRELATION_MATRIX}}
+    </section>
+
+</div>
+
+</body>
+</html>

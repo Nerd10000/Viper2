@@ -1,5 +1,6 @@
 package dragon.me.viper2.utils
 
+import org.apache.commons.math3.stat.descriptive.moment.Kurtosis
 import kotlin.math.ln
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -86,7 +87,7 @@ class MathHelper {
         }
         if (!isSample && intervals.size < 2) {
             println("Error: Population skewness requires at least 2 data points.")
-            return null
+            return 0.0
         }
 
         val n = intervals.size.toDouble()
@@ -110,6 +111,13 @@ class MathHelper {
         } else {
             skewness
         }
+
+    }
+    fun kurtosis(intervals: DoubleArray): Double {
+
+        val kurtosis = Kurtosis()
+
+        return kurtosis.evaluate(intervals)
 
     }
 }

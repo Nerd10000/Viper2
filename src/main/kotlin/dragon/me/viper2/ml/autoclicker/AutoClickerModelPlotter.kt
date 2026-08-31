@@ -1,4 +1,4 @@
-package dragon.me.viper2.ml
+package dragon.me.viper2.ml.autoclicker
 
 import java.awt.BorderLayout
 import java.awt.Color

@@ -1,4 +1,4 @@
-package dragon.me.viper2.ml
+package dragon.me.viper2.ml.autoclicker
 
 import dragon.me.viper2.features.autoclicker.AutoClickerLabel
 import dragon.me.viper2.features.autoclicker.AutoClickerTrainingSample

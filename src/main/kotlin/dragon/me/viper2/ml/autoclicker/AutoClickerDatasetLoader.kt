@@ -1,11 +1,10 @@
-package dragon.me.viper2.ml
+package dragon.me.viper2.ml.autoclicker
 
 import dragon.me.viper2.features.autoclicker.AutoClickerFeatureExtractor
 import dragon.me.viper2.features.autoclicker.AutoClickerLabel
 import dragon.me.viper2.features.autoclicker.AutoClickerTrainingSample
 import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVParser
-import java.io.File
 import java.io.FileReader
 import java.nio.file.Files
 import java.nio.file.Path
