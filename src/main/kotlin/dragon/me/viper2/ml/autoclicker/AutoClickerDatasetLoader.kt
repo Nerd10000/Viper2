@@ -92,7 +92,7 @@ class AutoClickerDatasetLoader {
                 start = time
 
             }
-            current.add(time)   // fixed: push the actual timestamp, not the window size
+            current.add(time)
 
         }
         if (current.size >= 10){

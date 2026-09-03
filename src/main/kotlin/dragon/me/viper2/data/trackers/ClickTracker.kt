@@ -27,4 +27,8 @@ class ClickTracker {
         return tracker;
 
     }
+
+    fun clear(){
+        tracker.clear()
+    }
 }

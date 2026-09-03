@@ -1,5 +1,6 @@
 package dragon.me.viper2.ml.autoclicker
 
+import dragon.me.viper2.features.autoclicker.AutoClickerFeatureSchema
 import dragon.me.viper2.features.autoclicker.AutoClickerFeatures
 import dragon.me.viper2.features.autoclicker.AutoClickerLabel
 import dragon.me.viper2.features.autoclicker.AutoClickerTrainingSample
@@ -73,19 +74,7 @@ object AutoClickerTrainer {
         val recall = Recall.of(actual, predicted)
         println("Recall: $recall")
 
-        predicted.forEachIndexed { i, pred ->
-            if (pred != actual[i]) {
-                val f = testSamples[i].features
-                println("==========")
-                println("Actual: ${actual[i]}  Predicted: $pred")
-                println("CPS: ${f.cps}")
-                println("Mean: ${f.meanInterval}")
-                println("Std: ${f.intervalStd}")
-                println("Variance: ${f.intervalVariance}")
-                println("Entropy: ${f.entropy}")
-                println("Lag1Autocorrelation: ${f.lag1Autocorrelation}")
-            }
-        }
+
 
         val modelFile = models.resolve("autoclicker-v1.model")
         ObjectOutputStream(Files.newOutputStream(modelFile)).use { output ->
@@ -178,7 +167,6 @@ object AutoClickerTrainer {
         )
 
 
-// --- 2. Compute Individual Feature Distributions ---
         val featureDistributions = featureNames.mapIndexed { featureIndex, name ->
             val legitValues = mutableListOf<Double>()
             val cheatValues = mutableListOf<Double>()
@@ -195,6 +183,10 @@ object AutoClickerTrainer {
                     "medianInterval" -> sample.features.medianInterval
                     "skewness" -> sample.features.skewness
                     "kurtosisInterval" -> sample.features.kurtosisInterval
+                    "coefficientOfVariance" -> sample.features.coefficientOfVariance
+                    "quantizaton_1ms" -> sample.features.quantizaton_1ms
+                    "quantizaton_2ms" -> sample.features.quantizaton_2ms
+                    "quantizaton_5ms" -> sample.features.quantizaton_5ms
                     else -> 0.0
                 }
 
@@ -225,6 +217,10 @@ object AutoClickerTrainer {
                     "medianInterval" -> sample.features.medianInterval
                     "skewness" -> sample.features.skewness
                     "kurtosisInterval" -> sample.features.kurtosisInterval
+                    "coefficientOfVariance" -> sample.features.coefficientOfVariance
+                    "quantizaton_1ms" -> sample.features.quantizaton_1ms
+                    "quantizaton_2ms" -> sample.features.quantizaton_2ms
+                    "quantizaton_5ms" -> sample.features.quantizaton_5ms
                     else -> 0.0
                 }
             }.toDoubleArray()
@@ -244,7 +240,7 @@ object AutoClickerTrainer {
             }
         }
 
-// Attach to TrainingReport
+
         val report = TrainingReport(
             modelName = "autoclicker",
             modelVersion = "v1",
@@ -326,6 +322,10 @@ object AutoClickerTrainer {
                 it.features.medianInterval,
                 it.features.skewness,
                 it.features.kurtosisInterval,
+                it.features.coefficientOfVariance,
+                it.features.quantizaton_1ms,
+                it.features.quantizaton_2ms,
+                it.features.quantizaton_5ms,
             )
         }.toTypedArray()
 
@@ -345,6 +345,11 @@ object AutoClickerTrainer {
             "medianInterval",
             "skewness",
             "kurtosisInterval",
+            "coefficientOfVariation",
+            "quantizaton_1ms",
+            "quantizaton_2ms",
+            "quantizaton_5ms",
+
         )
 
         val labelDf = DataFrame.of(

@@ -23,7 +23,10 @@ class AutoClickerFeatureExtractor {
                 medianInterval = 0.0,
                 kurtosisInterval = 0.0,
                 skewness = 0.0,
-
+                coefficientOfVariance = 0.0,
+                quantizaton_1ms = 0.0,
+                quantizaton_2ms = 0.0,
+                quantizaton_5ms = 0.0,
             )
 
         }
@@ -57,7 +60,10 @@ class AutoClickerFeatureExtractor {
             skewness = MathHelper().skewness(intervals.map { it.toDouble() }.toDoubleArray()),
             kurtosisInterval = MathHelper().kurtosis(intervals.map { it.toDouble() }.toDoubleArray()),
 
-
+            coefficientOfVariance = MathHelper().coefficient(std, mean),
+            quantizaton_1ms = MathHelper().quantizationRatio(intervals, 1L),
+            quantizaton_2ms = MathHelper().quantizationRatio(intervals, 2L),
+            quantizaton_5ms = MathHelper().quantizationRatio(intervals, 5L)
         )
 
     }

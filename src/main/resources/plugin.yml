@@ -4,3 +4,5 @@ main: dragon.me.viper2.Viper2
 api-version: '1.21'
 authors: [ DragonDevelopsStuff ]
 description: A GUI library written in Kotlin.
+depend:
+  - packetevents

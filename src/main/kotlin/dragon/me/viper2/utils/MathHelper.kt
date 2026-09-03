@@ -3,6 +3,7 @@ package dragon.me.viper2.utils
 import org.apache.commons.math3.stat.descriptive.moment.Kurtosis
 import kotlin.math.ln
 import kotlin.math.pow
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 class MathHelper {
@@ -119,5 +120,31 @@ class MathHelper {
 
         return kurtosis.evaluate(intervals)
 
+    }
+
+    fun coefficient(std: Double, mean: Double): Double {
+
+        return std / mean
+
+
+    }
+
+    fun quantizationRatio(
+        intervals: List<Long>,
+        bucketSize: Long = 2L,
+        minimumBucketCount: Int = 3
+    ): Double {
+        if (intervals.size < minimumBucketCount) return 0.0
+
+        val buckets = intervals
+            .map { (it.toDouble() / bucketSize).roundToInt().toLong() }
+            .groupingBy { it }
+            .eachCount()
+
+        val clustered = buckets.values
+            .filter { it >= minimumBucketCount }
+            .sum()
+
+        return clustered.toDouble() / intervals.size
     }
 }
