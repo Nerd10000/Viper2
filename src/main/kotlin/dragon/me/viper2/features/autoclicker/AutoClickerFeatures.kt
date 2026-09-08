@@ -38,4 +38,13 @@ data class AutoClickerFeatures(
         quantizaton_5ms,
     )
 
+    companion object{
+
+        fun dimensions(): Int{
+
+            return 14
+
+        }
+
+    }
 }

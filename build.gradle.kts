@@ -2,6 +2,9 @@ plugins {
     kotlin("jvm") version "2.4.20-RC"
     id("com.gradleup.shadow") version "8.3.0"
     id("xyz.jpenilla.run-paper") version "3.1.0"
+
+    kotlin("plugin.serialization") version "2.2.20"
+
 }
 
 group = "dragon.me"
@@ -28,7 +31,14 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
 
     compileOnly("com.github.retrooper:packetevents-spigot:2.13.0")
+    implementation("io.ktor:ktor-client-cio:3.3.0")
 
+    // JSON
+    implementation("io.ktor:ktor-client-content-negotiation:3.3.0")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:3.3.0")
+
+    // Kotlin serialization
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
 }
 
 tasks {

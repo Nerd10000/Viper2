@@ -31,4 +31,17 @@ class ClickTracker {
     fun clear(){
         tracker.clear()
     }
+
+    @Synchronized
+    fun consume(): List<Long>{
+
+        val cloned = mutableListOf<Long>()
+
+        cloned.addAll(tracker)
+
+        tracker.clear()
+        return cloned
+
+
+    }
 }

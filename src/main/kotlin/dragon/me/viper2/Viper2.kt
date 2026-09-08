@@ -10,7 +10,7 @@ import dragon.me.viper2.lifecycle.AutoClickerCheckLifecycle
 import dragon.me.viper2.lifecycle.MitigationListener
 import dragon.me.viper2.lifecycle.PlayerJoinListener
 import dragon.me.viper2.lifecycle.SelfTickerTimer
-import dragon.me.viper2.ml.autoclicker.AutoClickerMlBootstrapper
+
 import dragon.me.viper2.repos.PlayerDataRepo
 import io.github.retrooper.packetevents.factory.spigot.SpigotPacketEventsBuilder
 import org.bukkit.plugin.java.JavaPlugin
@@ -31,7 +31,7 @@ class Viper2 : JavaPlugin() {
         SelfTickerTimer.startTicking()
 
         dataRepo = PlayerDataRepo()
-        AutoClickerMlBootstrapper.load()
+
 
         server.pluginManager.registerEvents(PlayerJoinListener(dataRepo), this)
 

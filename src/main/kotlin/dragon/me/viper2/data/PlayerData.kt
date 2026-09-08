@@ -27,7 +27,7 @@ class PlayerData(val playerName: String){
             if (player.hasPermission("viper.alerts")){
 
                 player.sendMessage(MiniMessage.miniMessage().deserialize(
-                    "<b><i><color:#7dff9d>Viper</color></i></b> <gray>›</gray> <color:#7dff9d><player></color> <gray>failed</gray> <color:#7dff9d><check></color><gray> (Type: <color:#7dff9d><category></color>) <dark_gray># <description></dark_gray>",
+                    "<b><i><color:#7dff9d>Viper</color></i></b> <gray>›</gray> <color:#7dff9d><player></color> <gray>failed</gray> <color:#7dff9d><check><gray>/</gray><category></color><gray>  <dark_gray># <description></dark_gray>",
                     Placeholder.parsed("player", playerName),
                     Placeholder.parsed("check", name),
                     Placeholder.parsed("description", description),

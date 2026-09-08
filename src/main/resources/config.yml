@@ -1,0 +1,8 @@
+
+# Here you can configure the API key for Viper2-cloud.
+# Learn more on Github: https://github.com/Viper-Anticheat/Viper2-cloud
+# We recommend you to set it up for better Heuristics detection for Scaffold, Aim, Autoclicker detections
+cloud-key: "<api-here>"
+
+# Here you can configure the URL that the server will communicate through it
+cloud-url: "<url-here>"

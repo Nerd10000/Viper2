@@ -147,4 +147,20 @@ class MathHelper {
 
         return clustered.toDouble() / intervals.size
     }
+
+    fun euclideanDistance(
+        a: DoubleArray,
+        b: DoubleArray
+    ): Double {
+        require(a.size == b.size)
+
+        var sum = 0.0
+
+        for (i in a.indices) {
+            val difference = a[i] - b[i]
+            sum += difference * difference
+        }
+
+        return kotlin.math.sqrt(sum)
+    }
 }

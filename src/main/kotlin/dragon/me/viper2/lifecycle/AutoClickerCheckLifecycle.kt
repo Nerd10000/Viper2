@@ -3,16 +3,22 @@ package dragon.me.viper2.lifecycle
 import dragon.me.viper2.Viper2
 import dragon.me.viper2.features.autoclicker.AutoClickerFeatureExtractor
 import dragon.me.viper2.features.autoclicker.AutoClickerFeatures
-import dragon.me.viper2.features.autoclicker.AutoClickerLabel
-import dragon.me.viper2.features.autoclicker.AutoClickerTrainingSample
-import dragon.me.viper2.ml.autoclicker.AutoClickerMlBootstrapper
+
+import dragon.me.viper2.ml.internet.MlConnection
 import dragon.me.viper2.repos.PlayerDataRepo
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+
 import org.bukkit.Bukkit
 import smile.data.DataFrame
-import smile.data.Tuple
-import kotlin.time.Clock
 
 object AutoClickerCheckLifecycle  {
+
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO
+    )
 
     fun lifecycle(repo: PlayerDataRepo) {
 
@@ -24,75 +30,67 @@ object AutoClickerCheckLifecycle  {
 
                 if ((System.currentTimeMillis() - data.clickTracker.timestamps().first()) >= 5_000L) {
 
-                    val feature = AutoClickerFeatureExtractor()
-                        .extract(data.clickTracker.timestamps())
+                    if (data.clickTracker.timestamps().size < 10) continue
 
-                    val tuple = DataFrame.of(arrayOf(feature.toArray()),
-                        "cps",
-                        "meanInterval",
-                        "intervalStd",
-                        "intervalVariance",
-                        "maxInterval",
-                        "lag1Autocorrelation",
-                        "entropy",
-                        "medianInterval",
-                        "skewness",
-                        "kurtosisInterval")
+                    scope.launch {
+                        val feature = AutoClickerFeatureExtractor()
+                            .extract(data.clickTracker.consume())
 
-                    val probs = DoubleArray(2)
+                        val tuple = DataFrame.of(
+                            arrayOf(feature.toArray()),
+                            "cps",
+                            "meanInterval",
+                            "intervalStd",
+                            "intervalVariance",
+                            "maxInterval",
+                            "lag1Autocorrelation",
+                            "entropy",
+                            "medianInterval",
+                            "skewness",
+                            "kurtosisInterval",
+                            "coefficientOfVariation",
+                            "quantizaton_1ms",
+                            "quantizaton_2ms",
+                            "quantizaton_5ms",
+                            ""
+                        )
 
-                    val result = AutoClickerMlBootstrapper.model.predict(tuple.get(0), probs)
-                    val confidence = probs[result] * 100
 
-//
 
-                    val buffer = when {
-                        confidence >= 90.0 -> 2.0
-                        confidence <= 75.0 -> 1.5
-                        confidence <= 60.0 -> 1.0
-                        else -> 0.0
-                    }
-                    Viper2.plugin.logger.info {
-                        "Result: $result | confidence: ${"%.1f".format(confidence)}% | probs=${probs.contentToString()} | buffer: ${"%.1f".format(data.bufferTracker.getTracker("AutoclickerML"))} | buffer-delta=${buffer}"
-                    }
-                    if (result == 1) {
+                        try {
+                            val result = MlConnection.sendAutoClickerRequest(feature)
 
-                        data.bufferTracker.register("AutoclickerML", data.bufferTracker.getTracker("AutoclickerML") + buffer as Double)
+                            if (result.prediction.lowercase().equals("cheat")){
+                                data.bufferTracker.incrementTracker("AutoclickerML")
 
-                        if (data.bufferTracker.getTracker("AutoclickerML") > 2){
+                                if (data.bufferTracker.getTracker("AutoclickerML") > 3){
+                                    data.alert(
+                                        "Autoclicker",
+                                        "ML",
+                                        "${buildDescription(feature)} [buffer: ${
+                                            "%.1f".format(
+                                                data.bufferTracker.getTracker("AutoclickerML")
+                                            )
+                                        }]"
+                                    )
+                                    data.bufferTracker.reset("AutoclickerML")
+                                }
+                            }else {
+                                data.bufferTracker.decrementTracker("AutoclickerML", .23)
+                            }
 
-                            data.mitigationTracker.levelUp("AutoclickerML")
+                        } catch (e: Exception){
+
+                            Viper2.Companion.plugin.logger.warning("[Cloud] Failed to communicate with the computing server! Check the 'cloud-key' and the 'cloud-url' and restart the server! Detailed Error: ${e.message}")
 
                         }
 
-                        if (data.bufferTracker.getTracker("AutoclickerML") > 3){
 
-                            data.mitigationTracker.levelUp("AutoclickerML")
 
-                        }
-
-                        if (data.bufferTracker.getTracker("AutoclickerML") > 4){
-
-                            data.mitigationTracker.levelUp("AutoclickerML")
-
-                            data.alert(
-                                "Autoclicker",
-                                "ML",
-                                "${buildDescription(feature)} (Confidence: ${"%.0f".format(confidence)}%) [buffer: ${"%.1f".format(data.bufferTracker.getTracker("AutoclickerML"))}]"
-                            )
-
-                            data.bufferTracker.register("AutoclickerML", 0.0)
-                            data.mitigationTracker.reset("AutoclickerML")
-                        }
-                    }else {
-                        data.bufferTracker.register("AutoclickerML", (data.bufferTracker.getTracker("AutoclickerML") - 0.2))
                     }
 
 
-
-                    data.clickTracker.clear()
                 }
-
             }
 
         }, 0L, 100L)

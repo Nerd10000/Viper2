@@ -1,4 +1,4 @@
-package dragon.me.viper2.features.autoclicker
+package dragon.me.viper2.features.autoclicker.supervised
 
 object AutoClickerFeatureSchema {
 
